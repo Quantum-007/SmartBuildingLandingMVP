@@ -1,7 +1,12 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import '@testing-library/jest-dom';
 import SimpleWorkingOwnerDashboard from '../components/premium/SimpleWorkingOwnerDashboard';
+
+function renderDashboard(ui = <SimpleWorkingOwnerDashboard />) {
+  return render(<MemoryRouter>{ui}</MemoryRouter>);
+}
 
 // Mock the 3D simulation component to avoid WebGL issues in tests
 vi.mock('../components/3d/MuJoCoQualityBuildingSimulation', () => ({
@@ -39,7 +44,7 @@ describe('SimpleWorkingOwnerDashboard', () => {
   });
 
   it('renders the dashboard header correctly', () => {
-    render(<SimpleWorkingOwnerDashboard />);
+    renderDashboard();
     
     expect(screen.getByText('QuantumEstate')).toBeInTheDocument();
     expect(screen.getByText('Owner Dashboard')).toBeInTheDocument();
@@ -47,7 +52,7 @@ describe('SimpleWorkingOwnerDashboard', () => {
   });
 
   it('displays all key metrics cards', () => {
-    render(<SimpleWorkingOwnerDashboard />);
+    renderDashboard();
     
     expect(screen.getByText('Monthly Revenue')).toBeInTheDocument();
     expect(screen.getByText('Net Operating Income')).toBeInTheDocument();
@@ -56,7 +61,7 @@ describe('SimpleWorkingOwnerDashboard', () => {
   });
 
   it('shows real-time data updates', async () => {
-    render(<SimpleWorkingOwnerDashboard />);
+    renderDashboard();
     
     // Check that occupancy rate is displayed
     const occupancyElements = screen.getAllByText(/93\.\d%/);
@@ -70,7 +75,7 @@ describe('SimpleWorkingOwnerDashboard', () => {
   });
 
   it('renders the revenue trend chart', () => {
-    render(<SimpleWorkingOwnerDashboard />);
+    renderDashboard();
     
     expect(screen.getByText('Revenue Trend')).toBeInTheDocument();
     expect(screen.getByTestId('chart-container')).toBeInTheDocument();
@@ -78,18 +83,18 @@ describe('SimpleWorkingOwnerDashboard', () => {
   });
 
   it('displays KPI progress bars with correct values', () => {
-    render(<SimpleWorkingOwnerDashboard />);
+    renderDashboard();
     
     expect(screen.getByText('Occupancy Rate')).toBeInTheDocument();
     expect(screen.getByText('Energy Efficiency')).toBeInTheDocument();
-    expect(screen.getByText('Tenant Satisfaction')).toBeInTheDocument();
+    expect(screen.getAllByText('Tenant Satisfaction').length).toBeGreaterThan(0);
     
-    expect(screen.getByText('94.2%')).toBeInTheDocument();
-    expect(screen.getByText('96.8%')).toBeInTheDocument();
+    expect(screen.getAllByText('94.2%').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('96.8%').length).toBeGreaterThan(0);
   });
 
   it('renders the 3D building simulation', () => {
-    render(<SimpleWorkingOwnerDashboard />);
+    renderDashboard();
     
     expect(screen.getByText('Live Building Simulation')).toBeInTheDocument();
     expect(screen.getByTestId('building-simulation')).toBeInTheDocument();
@@ -98,7 +103,7 @@ describe('SimpleWorkingOwnerDashboard', () => {
 
   it('handles 3D simulation interactions', () => {
     const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
-    render(<SimpleWorkingOwnerDashboard />);
+    renderDashboard();
     
     const floorButton = screen.getByText('Select Floor 1');
     const robotButton = screen.getByText('Select Robot 1');
@@ -113,49 +118,49 @@ describe('SimpleWorkingOwnerDashboard', () => {
   });
 
   it('displays ROI calculator component', () => {
-    render(<SimpleWorkingOwnerDashboard />);
+    renderDashboard();
     
     expect(screen.getByText('ROI Calculator')).toBeInTheDocument();
     expect(screen.getByText('Quantified value delivery')).toBeInTheDocument();
   });
 
   it('shows success metrics', () => {
-    render(<SimpleWorkingOwnerDashboard />);
+    renderDashboard();
     
     expect(screen.getByText('Success Metrics')).toBeInTheDocument();
   });
 
   it('displays value proposition cards', () => {
-    render(<SimpleWorkingOwnerDashboard />);
+    renderDashboard();
     
     expect(screen.getByText('Energy Optimization')).toBeInTheDocument();
     expect(screen.getByText('Tenant Experience')).toBeInTheDocument();
-    expect(screen.getByText('Operational Efficiency')).toBeInTheDocument();
+    expect(screen.getAllByText('Operational Efficiency').length).toBeGreaterThan(0);
     expect(screen.getByText('Asset Value')).toBeInTheDocument();
   });
 
   it('shows competitive advantages', () => {
-    render(<SimpleWorkingOwnerDashboard />);
+    renderDashboard();
     
     expect(screen.getByText('Why QuantumEstate Wins')).toBeInTheDocument();
     expect(screen.getByText('Competitive advantages that drive real results')).toBeInTheDocument();
   });
 
   it('displays implementation timeline', () => {
-    render(<SimpleWorkingOwnerDashboard />);
+    renderDashboard();
     
     expect(screen.getByText('Implementation Roadmap')).toBeInTheDocument();
   });
 
   it('shows portfolio performance summary', () => {
-    render(<SimpleWorkingOwnerDashboard />);
+    renderDashboard();
     
     expect(screen.getByText('Portfolio Performance')).toBeInTheDocument();
     expect(screen.getByText('Total Portfolio Value')).toBeInTheDocument();
   });
 
   it('has proper responsive layout classes', () => {
-    const { container } = render(<SimpleWorkingOwnerDashboard />);
+    const { container } = renderDashboard();
     
     // Check for responsive grid classes
     const gridElements = container.querySelectorAll('.grid');
@@ -168,7 +173,7 @@ describe('SimpleWorkingOwnerDashboard', () => {
 
   it('applies custom className prop', () => {
     const customClass = 'custom-dashboard-class';
-    const { container } = render(<SimpleWorkingOwnerDashboard className={customClass} />);
+    const { container } = renderDashboard(<SimpleWorkingOwnerDashboard className={customClass} />);
     
     expect(container.firstChild).toHaveClass(customClass);
   });

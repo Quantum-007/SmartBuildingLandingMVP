@@ -14,6 +14,7 @@ const FeaturesPage = () => {
         "Smart HVAC optimization with AI predictions",
         "Battery management and energy storage",
         "Real-time energy consumption monitoring",
+        "Maryland neighborhood microgrid export",
         "Automatic power shutoff for unused areas"
       ]
     },

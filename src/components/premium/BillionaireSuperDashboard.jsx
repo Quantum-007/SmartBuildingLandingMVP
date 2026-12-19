@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { LineChart, Line, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, PieChart, Pie, Cell, RadialBarChart, RadialBar } from 'recharts';
 import { 
   Wrench, Bot, Shield, AlertTriangle, CheckCircle, Clock, Zap, 
@@ -9,6 +10,7 @@ import {
   ArrowUpRight, ArrowDownRight, TrendingUp, Eye,
   ChevronRight, Plus, Filter, Download, RefreshCw
 } from 'lucide-react';
+import MarylandNeighborhoodPower from '../MarylandNeighborhoodPower';
 
 // Advanced Robot Control Component
 function RobotControlCenter() {
@@ -846,7 +848,8 @@ export default function BillionaireSuperDashboard({ className = "" }) {
     { id: 'overview', label: 'Overview', icon: Crown },
     { id: 'robots', label: 'Robot Control', icon: Bot },
     { id: 'maintenance', label: 'Maintenance', icon: Wrench },
-    { id: 'security', label: 'Security', icon: Shield }
+    { id: 'security', label: 'Security', icon: Shield },
+    { id: 'microgrid', label: 'Maryland Power', icon: Zap }
   ];
 
   return (
@@ -978,6 +981,18 @@ export default function BillionaireSuperDashboard({ className = "" }) {
         {activeTab === 'robots' && <RobotControlCenter />}
         {activeTab === 'maintenance' && <MaintenanceManagement />}
         {activeTab === 'security' && <SecurityMonitoring />}
+        {activeTab === 'microgrid' && (
+          <div className="space-y-4">
+            <div className="bg-white rounded-xl border border-gray-200 p-4 flex items-center justify-between">
+              <div>
+                <h3 className="font-semibold text-gray-900">Maryland neighborhood backup</h3>
+                <p className="text-sm text-gray-600">Operate campus export and islanded support for surrounding Bethesda homes.</p>
+              </div>
+              <Link to="/microgrid" className="text-sm font-medium text-blue-700 hover:text-blue-900">Open full microgrid view</Link>
+            </div>
+            <MarylandNeighborhoodPower embedded />
+          </div>
+        )}
       </div>
     </div>
   );

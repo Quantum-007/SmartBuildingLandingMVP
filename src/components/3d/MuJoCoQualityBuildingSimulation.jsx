@@ -397,7 +397,7 @@ export default function MuJoCoQualityBuildingSimulation({
   ], []);
 
   return (
-    <div className={`w-full h-[600px] bg-gradient-to-b from-sky-100 to-sky-50 rounded-xl overflow-hidden ${className}`}>
+    <div className={`relative w-full h-[600px] bg-gradient-to-b from-sky-100 to-sky-50 rounded-xl overflow-hidden ${className}`}>
       {/* Control Panel */}
       <div className="absolute top-4 left-4 z-10 bg-white/90 backdrop-blur-sm rounded-lg p-3 shadow-lg">
         <div className="flex gap-2 mb-2">
