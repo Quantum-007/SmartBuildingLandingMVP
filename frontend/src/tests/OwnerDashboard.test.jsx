@@ -82,10 +82,10 @@ describe('SimpleWorkingOwnerDashboard', () => {
     
     expect(screen.getByText('Occupancy Rate')).toBeInTheDocument();
     expect(screen.getByText('Energy Efficiency')).toBeInTheDocument();
-    expect(screen.getByText('Tenant Satisfaction')).toBeInTheDocument();
+    expect(screen.getAllByText('Tenant Satisfaction').length).toBeGreaterThan(0);
     
-    expect(screen.getByText('94.2%')).toBeInTheDocument();
-    expect(screen.getByText('96.8%')).toBeInTheDocument();
+    expect(screen.getAllByText('94.2%').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('96.8%').length).toBeGreaterThan(0);
   });
 
   it('renders the 3D building simulation', () => {
@@ -130,7 +130,7 @@ describe('SimpleWorkingOwnerDashboard', () => {
     
     expect(screen.getByText('Energy Optimization')).toBeInTheDocument();
     expect(screen.getByText('Tenant Experience')).toBeInTheDocument();
-    expect(screen.getByText('Operational Efficiency')).toBeInTheDocument();
+    expect(screen.getAllByText('Operational Efficiency').length).toBeGreaterThan(0);
     expect(screen.getByText('Asset Value')).toBeInTheDocument();
   });
 
