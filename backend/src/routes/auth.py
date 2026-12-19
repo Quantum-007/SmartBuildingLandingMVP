@@ -34,14 +34,14 @@ def login():
         
         # Create JWT tokens
         access_token = create_access_token(
-            identity=user.id,
+            identity=str(user.id),
             additional_claims={
                 'email': user.email,
                 'role': user.role.value,
                 'permissions': get_user_permissions(user)
             }
         )
-        refresh_token = create_refresh_token(identity=user.id)
+        refresh_token = create_refresh_token(identity=str(user.id))
         
         # Create session record
         session_token = secrets.token_urlsafe(32)
@@ -157,14 +157,14 @@ def oauth_login(provider):
         
         # Create JWT tokens
         access_token = create_access_token(
-            identity=user.id,
+            identity=str(user.id),
             additional_claims={
                 'email': user.email,
                 'role': user.role.value,
                 'permissions': get_user_permissions(user)
             }
         )
-        refresh_token = create_refresh_token(identity=user.id)
+        refresh_token = create_refresh_token(identity=str(user.id))
         
         return jsonify({
             'access_token': access_token,
@@ -181,7 +181,7 @@ def oauth_login(provider):
 def refresh():
     """Refresh JWT access token"""
     try:
-        current_user_id = get_jwt_identity()
+        current_user_id = int(get_jwt_identity())
         user = User.query.get(current_user_id)
         
         if not user or not user.is_active:
@@ -189,7 +189,7 @@ def refresh():
         
         # Create new access token
         access_token = create_access_token(
-            identity=user.id,
+            identity=str(user.id),
             additional_claims={
                 'email': user.email,
                 'role': user.role.value,
@@ -209,7 +209,7 @@ def refresh():
 def logout():
     """Logout user and invalidate session"""
     try:
-        current_user_id = get_jwt_identity()
+        current_user_id = int(get_jwt_identity())
         jti = get_jwt()['jti']  # JWT ID for token blacklisting
         
         # In a production system, you would add the JTI to a blacklist
@@ -259,7 +259,7 @@ def facial_recognition():
         
         # Create JWT tokens
         access_token = create_access_token(
-            identity=user.id,
+            identity=str(user.id),
             additional_claims={
                 'email': user.email,
                 'role': user.role.value,
@@ -283,7 +283,7 @@ def facial_recognition():
 def get_current_user():
     """Get current user information"""
     try:
-        current_user_id = get_jwt_identity()
+        current_user_id = int(get_jwt_identity())
         user = User.query.get(current_user_id)
         
         if not user:

@@ -10,7 +10,7 @@ def require_permission(permission):
     """Decorator to check user permissions"""
     def decorator(f):
         def decorated_function(*args, **kwargs):
-            current_user_id = get_jwt_identity()
+            current_user_id = int(get_jwt_identity())
             user = User.query.get(current_user_id)
             
             if not user or not user.has_permission(permission):
@@ -138,7 +138,7 @@ def create_user():
 def get_user(user_id):
     """Get user details by ID"""
     try:
-        current_user_id = get_jwt_identity()
+        current_user_id = int(get_jwt_identity())
         current_user = User.query.get(current_user_id)
         
         # Users can view their own profile, or admins can view any profile
@@ -162,7 +162,7 @@ def get_user(user_id):
 def update_user(user_id):
     """Update user information"""
     try:
-        current_user_id = get_jwt_identity()
+        current_user_id = int(get_jwt_identity())
         current_user = User.query.get(current_user_id)
         
         # Users can update their own profile, or admins can update any profile
@@ -216,7 +216,7 @@ def update_user(user_id):
 def delete_user(user_id):
     """Deactivate user account (soft delete)"""
     try:
-        current_user_id = get_jwt_identity()
+        current_user_id = int(get_jwt_identity())
         
         # Prevent self-deletion
         if user_id == current_user_id:
@@ -240,7 +240,7 @@ def delete_user(user_id):
 def get_current_user():
     """Get current user profile"""
     try:
-        current_user_id = get_jwt_identity()
+        current_user_id = int(get_jwt_identity())
         user = User.query.get_or_404(current_user_id)
         
         return jsonify({
@@ -255,7 +255,7 @@ def get_current_user():
 def update_current_user():
     """Update current user profile"""
     try:
-        current_user_id = get_jwt_identity()
+        current_user_id = int(get_jwt_identity())
         user = User.query.get_or_404(current_user_id)
         data = request.get_json()
         
