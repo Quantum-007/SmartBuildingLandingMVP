@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mpc-optimizer"
+version = "1.0.0"
+description = "Receding-horizon MPC / linear-convex dispatch for Maryland smart-building neighborhood microgrids."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Smart Building MPC Team" }]
+keywords = ["mpc", "microgrid", "optimization", "maryland", "battery", "hvac"]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+flask = ["flask>=2.3"]
+
+[project.scripts]
+mpc-optimizer = "mpc_optimizer.cli:main"
+mpc-benchmark = "mpc_optimizer.benchmark:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q --strict-markers"
+filterwarnings = ["error"]
+markers = [
+    "slow: longer closed-loop or 48h solves",
+]
