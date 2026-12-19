@@ -8,11 +8,14 @@ class EnergySource(enum.Enum):
     BATTERY = 'battery'
     GRID = 'grid'
     GENERATOR = 'generator'
+    CHP = 'chp'
+    MICROGRID = 'microgrid'
 
 class ProductionSource(enum.Enum):
     SOLAR = 'solar'
     WIND = 'wind'
     GENERATOR = 'generator'
+    CHP = 'chp'
     OTHER = 'other'
 
 class EnergyConsumption(BaseModel):
@@ -208,6 +211,28 @@ class EnergyProduction(BaseModel):
         }
         
         return summary
+
+    @classmethod
+    def get_building_generation_mix(cls, building_id, start_date=None, end_date=None):
+        """Return solar / CHP / generator production totals for microgrid dispatch."""
+        query = cls.query.filter_by(building_id=building_id)
+        if start_date:
+            query = query.filter(cls.recorded_at >= start_date)
+        if end_date:
+            query = query.filter(cls.recorded_at <= end_date)
+
+        results = query.with_entities(
+            cls.production_source,
+            func.sum(cls.production_kwh).label('total_production')
+        ).group_by(cls.production_source).all()
+
+        mix = {source.value: 0.0 for source in ProductionSource}
+        for result in results:
+            mix[result.production_source.value] = float(result.total_production or 0)
+        mix['total_production_kwh'] = sum(mix[source.value] for source in ProductionSource)
+        mix['dispatchable_kwh'] = mix[ProductionSource.CHP.value] + mix[ProductionSource.GENERATOR.value]
+        mix['variable_kwh'] = mix[ProductionSource.SOLAR.value] + mix[ProductionSource.WIND.value]
+        return mix
     
     def to_dict(self):
         return {

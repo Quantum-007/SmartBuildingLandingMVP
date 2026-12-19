@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Building2, ArrowRight, BarChart3, Shield, Users } from 'lucide-react';
+import { Building2, ArrowRight, BarChart3, Shield, Users, Zap, Home, Battery } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export default function LandingPage() {
@@ -18,7 +18,9 @@ export default function LandingPage() {
             </div>
             <nav className="hidden md:flex items-center space-x-8">
               <Link to="/features" className="text-gray-600 hover:text-gray-900 transition-colors">Features</Link>
+              <Link to="/neighborhood" className="text-gray-600 hover:text-gray-900 transition-colors">Maryland Microgrid</Link>
               <a href="#dashboards" className="text-gray-600 hover:text-gray-900 transition-colors">Dashboards</a>
+              <Link to="/demo" className="text-gray-600 hover:text-gray-900 transition-colors">Demo</Link>
               <Link to="/contact" className="text-gray-600 hover:text-gray-900 transition-colors">Contact</Link>
             </nav>
           </div>
@@ -31,11 +33,11 @@ export default function LandingPage() {
           <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
             Smart Building
             <br />
-            <span className="text-gray-600">Management</span>
+            <span className="text-gray-600">Maryland Neighborhood Power</span>
           </h1>
           <p className="text-xl text-gray-600 mb-12 max-w-2xl mx-auto leading-relaxed">
-            Enterprise-grade platform for intelligent building operations, 
-            real-time analytics, and automated facility management.
+            Enterprise-grade platform for intelligent building operations, real-time analytics,
+            and a Bethesda campus microgrid that can power surrounding Maryland homes.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button 
@@ -49,11 +51,61 @@ export default function LandingPage() {
               </Link>
             </Button>
             <Button 
+              asChild
               variant="outline" 
               size="lg" 
               className="border-gray-300 text-gray-700 hover:bg-gray-50 px-8 py-3 text-lg"
             >
-              Learn More
+              <Link to="/neighborhood">View Maryland Microgrid</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 px-6 bg-white border-y border-gray-100">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Powering a Maryland Neighborhood</h2>
+            <p className="text-gray-600 text-lg max-w-3xl mx-auto">
+              The Bethesda campus stores surplus solar energy and shares it with nearby homes,
+              with live controls for export priority, Pepco peak demand, and islanded backup.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="rounded-2xl border border-gray-100 p-8 bg-gray-50">
+              <div className="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center mb-6">
+                <Zap className="w-6 h-6 text-amber-600" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900 mb-3">Campus generation</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Track rooftop solar, building load, and battery dispatch for the Maryland campus in real time.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-gray-100 p-8 bg-gray-50">
+              <div className="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center mb-6">
+                <Home className="w-6 h-6 text-emerald-600" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900 mb-3">Neighborhood export</h3>
+              <p className="text-gray-600 leading-relaxed">
+                See surplus power flowing to surrounding Bethesda homes and raise or lower export priority instantly.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-gray-100 p-8 bg-gray-50">
+              <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
+                <Battery className="w-6 h-6 text-blue-600" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900 mb-3">Grid resilience</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Simulate a Maryland peak or Pepco outage and watch backup status, home coverage, and utility savings respond.
+              </p>
+            </div>
+          </div>
+          <div className="text-center mt-10">
+            <Button asChild className="bg-gray-900 hover:bg-gray-800 text-white">
+              <Link to="/neighborhood">
+                Open neighborhood power view
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Link>
             </Button>
           </div>
         </div>
@@ -92,7 +144,7 @@ export default function LandingPage() {
                 </li>
                 <li className="flex items-center text-sm text-gray-600">
                   <div className="w-1.5 h-1.5 bg-gray-400 rounded-full mr-3"></div>
-                  Energy Management
+                  Maryland Neighborhood Power
                 </li>
               </ul>
               <Button asChild variant="outline" className="w-full">

@@ -5,9 +5,9 @@
     "dev": "npm run dev --prefix frontend",
     "build": "npm run build --prefix frontend",
     "preview": "npm run preview --prefix frontend",
-    "test": "npm run test --prefix frontend && python3 -m unittest discover -s backend/tests -v",
+    "test": "npm run test --prefix frontend && make test-python",
     "test:frontend": "npm run test --prefix frontend",
-    "test:backend": "python3 -m unittest discover -s backend/tests -v",
+    "test:backend": "python3 -m pytest backend/tests -q",
     "backend": "python3 backend/src/main.py"
   }
 }

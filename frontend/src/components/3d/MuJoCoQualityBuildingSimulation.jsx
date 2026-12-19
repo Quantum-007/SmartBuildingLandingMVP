@@ -1,30 +1,14 @@
-import React, { useRef, useState, useEffect, useMemo } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import React, { useRef, useState, useMemo } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
 import { 
   OrbitControls, 
-  Environment, 
   ContactShadows, 
-  Text, 
-  Html,
-  useTexture,
   Box,
   Plane,
   Sphere,
   Cylinder
 } from '@react-three/drei';
 import * as THREE from 'three';
-import { 
-  Building, 
-  Thermometer, 
-  Lightbulb, 
-  Users, 
-  Zap,
-  Wifi,
-  Camera,
-  Shield,
-  Wind,
-  Droplets
-} from 'lucide-react';
 
 // Physics-based particle system for environmental effects
 function ParticleSystem({ count = 100, type = 'dust' }) {
@@ -72,9 +56,7 @@ function ParticleSystem({ count = 100, type = 'dust' }) {
       <bufferGeometry>
         <bufferAttribute
           attach="attributes-position"
-          count={count}
-          array={positions}
-          itemSize={3}
+          args={[positions, 3]}
         />
       </bufferGeometry>
       <pointsMaterial
@@ -114,9 +96,10 @@ function BuildingFloor({ floor, height, occupancy, temperature, lighting, airQua
       meshRef.current.scale.setScalar(scale);
       
       // Glow effect for high activity floors
-      if (occupancy > 70) {
-        meshRef.current.material.emissive.setHex(0x001122);
-        meshRef.current.material.emissiveIntensity = 0.1 + Math.sin(state.clock.elapsedTime * 3) * 0.05;
+      const material = meshRef.current.material;
+      if (occupancy > 70 && material?.emissive) {
+        material.emissive.setHex(0x001122);
+        material.emissiveIntensity = 0.1 + Math.sin(state.clock.elapsedTime * 3) * 0.05;
       }
     }
   });
@@ -132,112 +115,41 @@ function BuildingFloor({ floor, height, occupancy, temperature, lighting, airQua
         onPointerOut={() => setHovered(false)}
         onClick={() => setSelected(!selected)}
       >
-        <meshPhysicalMaterial
+        <meshStandardMaterial
           color={floorColor}
-          roughness={0.1}
+          roughness={0.18}
           metalness={0.05}
-          clearcoat={0.8}
-          clearcoatRoughness={0.2}
+          emissive="#001122"
+          emissiveIntensity={0.05}
           transparent
           opacity={hovered ? 0.9 : 0.8}
         />
       </Box>
-      
-      {/* Floor number label */}
-      <Text
-        position={[0, 0.2, 9]}
-        rotation={[-Math.PI / 2, 0, 0]}
-        fontSize={1.5}
-        color="#333333"
-        anchorX="center"
-        anchorY="middle"
-      >
-        Floor {floor}
-      </Text>
       
       {/* Environmental sensors visualization */}
       <group position={[-7, 0.5, -7]}>
         <Sphere args={[0.1]} position={[0, 0, 0]}>
           <meshBasicMaterial color="#ff6b6b" />
         </Sphere>
-        <Text
-          position={[0, 0.5, 0]}
-          fontSize={0.3}
-          color="#333"
-          anchorX="center"
-        >
-          {temperature}°C
-        </Text>
       </group>
       
       <group position={[7, 0.5, -7]}>
         <Sphere args={[0.1]} position={[0, 0, 0]}>
           <meshBasicMaterial color="#4ecdc4" />
         </Sphere>
-        <Text
-          position={[0, 0.5, 0]}
-          fontSize={0.3}
-          color="#333"
-          anchorX="center"
-        >
-          {occupancy}%
-        </Text>
       </group>
       
       <group position={[-7, 0.5, 7]}>
         <Sphere args={[0.1]} position={[0, 0, 0]}>
           <meshBasicMaterial color="#ffe66d" />
         </Sphere>
-        <Text
-          position={[0, 0.5, 0]}
-          fontSize={0.3}
-          color="#333"
-          anchorX="center"
-        >
-          {lighting}%
-        </Text>
       </group>
       
       <group position={[7, 0.5, 7]}>
         <Sphere args={[0.1]} position={[0, 0, 0]}>
           <meshBasicMaterial color="#a8e6cf" />
         </Sphere>
-        <Text
-          position={[0, 0.5, 0]}
-          fontSize={0.3}
-          color="#333"
-          anchorX="center"
-        >
-          AQI {airQuality}
-        </Text>
       </group>
-      
-      {/* Interactive data overlay */}
-      {(hovered || selected) && (
-        <Html position={[0, 2, 0]} center>
-          <div className="bg-white/90 backdrop-blur-sm rounded-lg p-4 shadow-lg border border-gray-200 min-w-[200px]">
-            <h3 className="font-bold text-gray-900 mb-2">Floor {floor} Analytics</h3>
-            <div className="space-y-1 text-sm">
-              <div className="flex justify-between">
-                <span className="text-gray-600">Occupancy:</span>
-                <span className="font-medium">{occupancy}%</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-gray-600">Temperature:</span>
-                <span className="font-medium">{temperature}°C</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-gray-600">Lighting:</span>
-                <span className="font-medium">{lighting}%</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-gray-600">Air Quality:</span>
-                <span className="font-medium">AQI {airQuality}</span>
-              </div>
-            </div>
-          </div>
-        </Html>
-      )}
     </group>
   );
 }
@@ -271,7 +183,10 @@ function Robot({ position, type, status, batteryLevel, taskProgress }) {
       
       // Breathing light effect
       const intensity = 0.5 + Math.sin(time * 4) * 0.3;
-      robotRef.current.children[1].material.emissiveIntensity = intensity;
+      const indicator = robotRef.current.children[1];
+      if (indicator?.material && 'emissiveIntensity' in indicator.material) {
+        indicator.material.emissiveIntensity = intensity;
+      }
     }
   });
 
@@ -279,20 +194,19 @@ function Robot({ position, type, status, batteryLevel, taskProgress }) {
     <group ref={robotRef} position={position}>
       {/* Robot body */}
       <Cylinder args={[0.3, 0.4, 0.6]} position={[0, 0.3, 0]}>
-        <meshPhysicalMaterial
+        <meshStandardMaterial
           color={robotColor}
-          roughness={0.2}
-          metalness={0.8}
-          clearcoat={0.5}
+          roughness={0.25}
+          metalness={0.75}
         />
       </Cylinder>
       
       {/* Status indicator light */}
       <Sphere args={[0.05]} position={[0, 0.7, 0]}>
-        <meshBasicMaterial
+        <meshStandardMaterial
           color={status === 'active' ? '#00ff00' : status === 'charging' ? '#ffff00' : '#ff0000'}
-          emissive={status === 'active' ? '#004400' : status === 'charging' ? '#444400' : '#440000'}
-          emissiveIntensity={0.5}
+          emissive={status === 'active' ? '#00ff00' : status === 'charging' ? '#ffff00' : '#ff0000'}
+          emissiveIntensity={0.6}
         />
       </Sphere>
       
@@ -305,28 +219,13 @@ function Robot({ position, type, status, batteryLevel, taskProgress }) {
       </Sphere>
       
       {/* Battery level indicator */}
-      <Html position={[0, 1, 0]} center>
-        <div className="bg-black/80 text-white px-2 py-1 rounded text-xs">
-          <div className="flex items-center gap-1">
-            <div className="w-4 h-2 border border-white rounded-sm">
-              <div 
-                className={`h-full rounded-sm ${batteryLevel > 50 ? 'bg-green-400' : batteryLevel > 20 ? 'bg-yellow-400' : 'bg-red-400'}`}
-                style={{ width: `${batteryLevel}%` }}
-              />
-            </div>
-            <span>{batteryLevel}%</span>
-          </div>
-          <div className="text-center mt-1">{type}</div>
-          {taskProgress > 0 && (
-            <div className="w-8 h-1 bg-gray-600 rounded mt-1">
-              <div 
-                className="h-full bg-blue-400 rounded"
-                style={{ width: `${taskProgress}%` }}
-              />
-            </div>
-          )}
-        </div>
-      </Html>
+      <Sphere args={[0.04]} position={[0, 0.95, 0]}>
+        <meshStandardMaterial
+          color={batteryLevel > 50 ? '#22c55e' : batteryLevel > 20 ? '#eab308' : '#ef4444'}
+          emissive={batteryLevel > 50 ? '#22c55e' : batteryLevel > 20 ? '#eab308' : '#ef4444'}
+          emissiveIntensity={0.4}
+        />
+      </Sphere>
     </group>
   );
 }
@@ -351,10 +250,10 @@ export default function MuJoCoQualityBuildingSimulation({
       floorData.push({
         floor: i,
         height: i * 3.5,
-        occupancy: 60 + Math.random() * 35,
-        temperature: 20 + Math.random() * 6,
-        lighting: 70 + Math.random() * 25,
-        airQuality: 25 + Math.random() * 30
+        occupancy: Math.round(60 + Math.random() * 35),
+        temperature: Math.round(20 + Math.random() * 6),
+        lighting: Math.round(70 + Math.random() * 25),
+        airQuality: Math.round(25 + Math.random() * 30)
       });
     }
     return floorData;
@@ -471,9 +370,8 @@ export default function MuJoCoQualityBuildingSimulation({
         />
         <pointLight position={[0, 30, 0]} intensity={0.5} color="#ffffff" />
         
-        {/* Environment */}
-        <Environment preset="city" background />
-        
+        <color attach="background" args={['#dbeafe']} />
+
         {/* Ground plane */}
         <Plane
           args={[100, 100]}

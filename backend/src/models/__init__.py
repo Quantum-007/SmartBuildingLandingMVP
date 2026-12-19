@@ -27,6 +27,14 @@ from src.models.maintenance import (
     RobotTaskType,
     TaskStatus,
 )
+from src.models.neighborhood import (
+    Neighborhood,
+    NeighborhoodNode,
+    NeighborhoodNodeKind,
+    NeighborhoodSimulation,
+    OperatingMode,
+    seed_maryland_neighborhood,
+)
 
 __all__ = [
     'db',
@@ -58,4 +66,10 @@ __all__ = [
     'RobotTaskLog',
     'RobotTaskType',
     'TaskStatus',
+    'Neighborhood',
+    'NeighborhoodNode',
+    'NeighborhoodNodeKind',
+    'NeighborhoodSimulation',
+    'OperatingMode',
+    'seed_maryland_neighborhood',
 ]

@@ -50,6 +50,28 @@ class Building(BaseModel):
             'battery_charge': 78.5,
             'grid_status': 'connected'
         }
+
+    def get_microgrid_status(self):
+        """Get host-building microgrid status for Maryland neighborhood sharing."""
+        config = self.building_config or {}
+        microgrid = config.get('microgrid', {})
+        energy = self.get_energy_status()
+        production = energy.get('production_kwh', 0)
+        consumption = energy.get('consumption_kwh', 0)
+        surplus = max(0.0, production - consumption)
+        return {
+            'building_id': self.id,
+            'state': self.state,
+            'city': self.city,
+            'utility_id': microgrid.get('utility_id', 'pepco' if self.state == 'MD' else None),
+            'operating_mode': microgrid.get('operating_mode', energy.get('grid_status', 'connected')),
+            'solar_kw': microgrid.get('solar_capacity_kw'),
+            'chp_kw': microgrid.get('chp_capacity_kw'),
+            'battery_kwh': microgrid.get('battery_capacity_kwh'),
+            'surplus_kwh': surplus,
+            'neighborhood_export_enabled': microgrid.get('export_to_neighbors', self.state == 'MD'),
+            'island_capable': True
+        }
     
     def get_system_status(self):
         """Get building systems status summary"""
@@ -87,6 +109,7 @@ class Building(BaseModel):
         if include_details:
             data.update({
                 'energy_status': self.get_energy_status(),
+                'microgrid_status': self.get_microgrid_status(),
                 'system_status': self.get_system_status(),
                 'building_config': self.building_config
             })

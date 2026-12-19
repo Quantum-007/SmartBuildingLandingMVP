@@ -11,6 +11,8 @@ class DeviceType(enum.Enum):
     SOLAR_PANEL = 'solar_panel'
     BATTERY = 'battery'
     GENERATOR = 'generator'
+    CHP = 'chp'
+    MICROGRID_CONTROLLER = 'microgrid_controller'
     WATER_TANK = 'water_tank'
     SMART_LIGHT = 'smart_light'
     SMART_FAN = 'smart_fan'
