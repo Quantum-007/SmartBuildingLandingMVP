@@ -15,8 +15,8 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true)
   const [token, setToken] = useState(localStorage.getItem('token'))
 
-  // API base URL - update this to match your backend
-  const API_BASE_URL = 'https://8xhpiqcq5gq1.manus.space/api'
+  // API base URL - override with VITE_API_BASE_URL when needed
+  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api/v1'
 
   useEffect(() => {
     // Check if user is already logged in
@@ -49,9 +49,10 @@ export function AuthProvider({ children }) {
 
       if (response.ok) {
         const data = await response.json()
-        setToken(data.token)
+        const accessToken = data.access_token || data.token
+        setToken(accessToken)
         setUser(data.user)
-        localStorage.setItem('token', data.token)
+        localStorage.setItem('token', accessToken)
         localStorage.setItem('user', JSON.stringify(data.user))
         return { success: true }
       } else {
