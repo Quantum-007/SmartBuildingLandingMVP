@@ -31,7 +31,7 @@ export default function DemoSelector() {
           <p className="text-muted-foreground mt-2 text-lg">Smart Building Management Platform</p>
           <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
             Explore our comprehensive smart building management system with role-based dashboards, 
-            real-time analytics, and intelligent automation features.
+            real-time analytics, and Maryland neighborhood power sharing from the Bethesda campus.
           </p>
         </div>
 
@@ -62,7 +62,7 @@ export default function DemoSelector() {
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  <span>Energy Management</span>
+                  <span>Maryland Neighborhood Power</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-green-500 rounded-full"></div>
@@ -157,6 +157,23 @@ export default function DemoSelector() {
             </CardContent>
           </Card>
         </div>
+
+        <Card className="border-0 shadow-2xl">
+          <CardHeader>
+            <CardTitle>Maryland Neighborhood Power</CardTitle>
+            <CardDescription>
+              Control campus generation, battery storage, and surplus export to surrounding Bethesda homes.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-col sm:flex-row gap-3">
+            <Link to="/microgrid" className="flex-1">
+              <Button className="w-full">Open microgrid view</Button>
+            </Link>
+            <Link to="/owner/energy" className="flex-1">
+              <Button className="w-full" variant="outline">Energy management</Button>
+            </Link>
+          </CardContent>
+        </Card>
 
         {/* Footer */}
         <div className="text-center text-sm text-muted-foreground">

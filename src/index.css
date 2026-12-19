@@ -1,11 +1,8 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./App.css";
+@import "./styles/animations.css";
 
-/* Import animations */
-@import './styles/animations.css';
-
-/* Global styles */
 body {
   margin: 0;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
@@ -20,12 +17,10 @@ code {
     monospace;
 }
 
-/* Smooth scrolling */
 html {
   scroll-behavior: smooth;
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -43,3 +38,12 @@ html {
   background: #94a3b8;
 }
 
+@keyframes power-flow {
+  0% { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.power-flow-line {
+  stroke-dasharray: 8 8;
+  animation: power-flow 1.1s linear infinite;
+}

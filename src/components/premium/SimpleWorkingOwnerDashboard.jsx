@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { LineChart, Line, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { 
   Building, TrendingUp, DollarSign, Users, Zap, 
@@ -147,6 +148,10 @@ export default function SimpleWorkingOwnerDashboard({ className = "" }) {
             </div>
             
             <div className="flex items-center gap-4">
+              <Link to="/owner/microgrid" className="hidden md:inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100">
+                <Zap className="w-4 h-4" />
+                Maryland Microgrid
+              </Link>
               <button className="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors">
                 <Bell className="w-5 h-5" />
               </button>

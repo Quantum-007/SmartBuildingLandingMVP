@@ -8,7 +8,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "vitest --config vite.config.test.js",
+    "test": "vitest run --config vite.config.test.js",
     "test:ui": "vitest --ui --config vite.config.test.js",
     "test:coverage": "vitest run --coverage --config vite.config.test.js"
   },

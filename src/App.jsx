@@ -6,6 +6,11 @@ import LoginPage from './pages/LoginPage'
 import OwnerDashboard from './pages/OwnerDashboard'
 import SuperDashboard from './pages/SuperDashboard'
 import EmployeeDashboard from './pages/EmployeeDashboard'
+import LandingPage from './pages/LandingPage'
+import FeaturesPage from './pages/FeaturesPage'
+import ContactPage from './pages/ContactPage'
+import EnergyManagement from './pages/EnergyManagement'
+import MarylandNeighborhoodPower from './components/MarylandNeighborhoodPower'
 import './App.css'
 
 function App() {
@@ -15,18 +20,18 @@ function App() {
         <Router>
           <div className="min-h-screen bg-background">
             <Routes>
-              {/* Main Demo Selector */}
-              <Route path="/" element={<DemoSelector />} />
-              
-              {/* Login Page (optional) */}
+              <Route path="/" element={<LandingPage />} />
+              <Route path="/demo" element={<DemoSelector />} />
+              <Route path="/features" element={<FeaturesPage />} />
+              <Route path="/contact" element={<ContactPage />} />
               <Route path="/login" element={<LoginPage />} />
-              
-              {/* Direct Dashboard Access */}
+              <Route path="/microgrid" element={<MarylandNeighborhoodPower />} />
+              <Route path="/energy" element={<div className="p-6 bg-gray-50 min-h-screen"><EnergyManagement /></div>} />
+
               <Route path="/owner/*" element={<OwnerDashboard />} />
               <Route path="/super/*" element={<SuperDashboard />} />
               <Route path="/employee/*" element={<EmployeeDashboard />} />
-              
-              {/* Catch all route */}
+
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </div>
@@ -37,4 +42,3 @@ function App() {
 }
 
 export default App
-
