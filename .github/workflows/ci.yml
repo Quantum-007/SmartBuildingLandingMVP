@@ -1,0 +1,121 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    name: Python tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Discover and install Python packages
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          python -m pip install pytest pytest-asyncio httpx sqlparse pglast websockets
+
+          shopt -s nullglob
+          for pkg in packages/*; do
+            if [ -f "$pkg/pyproject.toml" ]; then
+              echo "Installing $pkg"
+              python -m pip install -e "$pkg[dev]" || python -m pip install -e "$pkg"
+            elif [ -f "$pkg/requirements.txt" ]; then
+              echo "Installing requirements from $pkg"
+              python -m pip install -r "$pkg/requirements.txt"
+            fi
+          done
+
+          if [ -d backend ]; then
+            echo "backend/ detected"
+            if [ -f backend/requirements.txt ]; then
+              python -m pip install -r backend/requirements.txt
+            elif [ -f backend/pyproject.toml ]; then
+              python -m pip install -e backend
+            fi
+          fi
+
+      - name: Run pytest
+        run: |
+          set -euo pipefail
+          paths=()
+          shopt -s nullglob
+          for pkg in packages/*; do
+            if [ -d "$pkg/tests" ] || [ -f "$pkg/pyproject.toml" ] || [ -f "$pkg/pytest.ini" ]; then
+              paths+=("$pkg")
+            fi
+          done
+          if [ -d backend ]; then
+            paths+=("backend")
+          fi
+          if [ ${#paths[@]} -eq 0 ]; then
+            echo "No Python test paths discovered"
+            exit 0
+          fi
+          python -m pytest "${paths[@]}" -q
+
+  frontend:
+    name: Frontend build and tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Detect frontend
+        id: detect
+        run: |
+          if [ -f frontend/package.json ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "frontend/ is not present; skipping frontend build and tests"
+          fi
+
+      - name: Set up Node.js
+        if: steps.detect.outputs.present == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install frontend dependencies
+        if: steps.detect.outputs.present == 'true'
+        working-directory: frontend
+        run: |
+          if [ -f pnpm-lock.yaml ]; then
+            corepack enable
+            pnpm install --frozen-lockfile
+          elif [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Build frontend
+        if: steps.detect.outputs.present == 'true'
+        working-directory: frontend
+        run: |
+          if [ -f pnpm-lock.yaml ]; then
+            pnpm run build --if-present
+          else
+            npm run build --if-present
+          fi
+
+      - name: Test frontend
+        if: steps.detect.outputs.present == 'true'
+        working-directory: frontend
+        env:
+          CI: "true"
+        run: |
+          if [ -f pnpm-lock.yaml ]; then
+            pnpm test --if-present
+          else
+            npm test --if-present
+          fi
