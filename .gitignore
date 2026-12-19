@@ -35,6 +35,8 @@ pids
 *.pid
 *.seed
 *.pid.lock
+database/*.db
+.pytest_cache/
 
 # Testing
 coverage/
