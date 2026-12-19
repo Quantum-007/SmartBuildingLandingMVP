@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    name: Python tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backend and engineering packages
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          python -m pip install -r backend/requirements.txt
+          python -m pip install -e "packages/feeder_twin[dev]"
+          python -m pip install -e "packages/mpc_optimizer[dev]"
+          python -m pip install -e "packages/telemetry_stream[dev]"
+          python -m pip install -e "packages/protocol_gateway[dev]"
+          python -m pip install pytest pytest-asyncio httpx sqlparse pglast websockets
+
+      - name: Run backend, package, and closed-loop suites
+        run: |
+          set -euo pipefail
+          (cd packages/feeder_twin && python -m pytest -q -p no:asyncio)
+          (cd packages/mpc_optimizer && python -m pytest -q -p no:asyncio)
+          (cd packages/telemetry_stream && python -m pytest -q)
+          (cd packages/protocol_gateway && python -m pytest -q -p no:asyncio)
+          (cd backend && python -m pytest tests -q -p no:asyncio)
+          python -m pytest tests -q -p no:asyncio
+
+  frontend:
+    name: Frontend build and tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Build frontend
+        working-directory: frontend
+        run: npm run build
+
+      - name: Test frontend
+        working-directory: frontend
+        env:
+          CI: "true"
+        run: npm test
