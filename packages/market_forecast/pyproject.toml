@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "market-forecast"
+version = "1.0.0"
+description = "Maryland solar/load probabilistic forecaster and PJM wholesale bidding engine."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Smart Building Market Forecast Team" }]
+keywords = ["solar", "forecast", "pjm", "lmp", "regd", "maryland", "microgrid"]
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+market-forecast = "market_forecast.cli:main"
+
+[tool.setuptools]
+packages = ["market_forecast"]
+
+[tool.setuptools.package-dir]
+market_forecast = "."
+
+[tool.setuptools.package-data]
+market_forecast = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".."]
+addopts = "-q --strict-markers"
