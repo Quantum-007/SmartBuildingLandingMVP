@@ -93,5 +93,7 @@ describe('LandingPage', () => {
     expect(screen.getAllByText('Maryland Neighborhood Power').length).toBeGreaterThan(0)
     expect(screen.getByText('Powering a Maryland Neighborhood')).toBeInTheDocument()
     expect(screen.getAllByRole('link', { name: /Maryland Microgrid|neighborhood power/i }).length).toBeGreaterThan(0)
+    expect(screen.getByRole('link', { name: 'Product' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Docs' })).toBeInTheDocument()
   })
 })

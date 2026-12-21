@@ -9,6 +9,8 @@ import EmployeeDashboard from './pages/EmployeeDashboard'
 import LandingPage from './pages/LandingPage'
 import FeaturesPage from './pages/FeaturesPage'
 import ContactPage from './pages/ContactPage'
+import ProductPage from './pages/ProductPage'
+import DocsPage from './pages/DocsPage'
 import EnergyManagement from './pages/EnergyManagement'
 import MarylandNeighborhoodPower from './components/MarylandNeighborhoodPower'
 import './App.css'
@@ -21,6 +23,8 @@ function App() {
           <div className="min-h-screen bg-background">
             <Routes>
               <Route path="/" element={<LandingPage />} />
+              <Route path="/product" element={<ProductPage />} />
+              <Route path="/docs" element={<DocsPage />} />
               <Route path="/demo" element={<DemoSelector />} />
               <Route path="/features" element={<FeaturesPage />} />
               <Route path="/contact" element={<ContactPage />} />
