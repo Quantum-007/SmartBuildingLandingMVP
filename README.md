@@ -6,13 +6,14 @@ QuantumEstate is a judge-ready full-stack platform that combines a React operati
 
 ```
 frontend/                 React + Vite + Tailwind dashboard
-  /  /demo  /owner  /super  /energy  /neighborhood
+  /  /product  /docs  /demo  /owner  /super  /energy  /neighborhood
 backend/                  Flask API
   /api/v1/neighborhood    Maryland microgrid, Pepco/BGE/Delmarva/Potomac Edison/SMECO tariffs
   /api/v1/mpc             HiGHS LP/MPC dispatch + utility benchmark
   /api/v1/feeder          DistFlow solve, islanding, SAIDI/SAIFI resilience
   /api/v1/gateway         BACnet/IP, Modbus TCP, OpenADR 2.0b, IEEE 2030.5 HIL
   /api/v1/platform/step   Closed-loop tick: HIL -> MPC -> feeder limits -> signed telemetry
+  /api/v1/platform/roi    Maryland ROI and microgrid sizing planner
 packages/feeder_twin      12.47 kV Pepco-class DistFlow / LinDistFlow twin
 packages/mpc_optimizer    15-min receding-horizon HiGHS MPC + 2R2C thermal model
 packages/protocol_gateway Protocol adapters, safety clamps, watchdog failover
@@ -112,3 +113,4 @@ cd frontend && npm test && npm run build
 | Feeder twin | `/api/v1/feeder/solve`, `/api/v1/feeder/island`, `/api/v1/feeder/resilience` |
 | Protocol gateway | `/api/v1/gateway/status`, `/api/v1/gateway/dispatch`, `/api/v1/gateway/openadr-event` |
 | Closed-loop tick | `/api/v1/platform/step` |
+| Maryland ROI planner | `/api/v1/platform/roi` |

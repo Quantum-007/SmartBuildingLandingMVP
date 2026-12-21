@@ -2,30 +2,12 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Building2, ArrowRight, BarChart3, Shield, Users, Zap, Home, Battery } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import SiteHeader from '@/components/SiteHeader';
 
 export default function LandingPage() {
   return (
     <div className="min-h-screen bg-white">
-      {/* Header */}
-      <header className="border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-6 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-gray-900 rounded-lg flex items-center justify-center">
-                <Building2 className="w-5 h-5 text-white" />
-              </div>
-              <span className="text-xl font-semibold text-gray-900">QuantumEstate</span>
-            </div>
-            <nav className="hidden md:flex items-center space-x-8">
-              <Link to="/features" className="text-gray-600 hover:text-gray-900 transition-colors">Features</Link>
-              <Link to="/neighborhood" className="text-gray-600 hover:text-gray-900 transition-colors">Maryland Microgrid</Link>
-              <a href="#dashboards" className="text-gray-600 hover:text-gray-900 transition-colors">Dashboards</a>
-              <Link to="/demo" className="text-gray-600 hover:text-gray-900 transition-colors">Demo</Link>
-              <Link to="/contact" className="text-gray-600 hover:text-gray-900 transition-colors">Contact</Link>
-            </nav>
-          </div>
-        </div>
-      </header>
+      <SiteHeader />
 
       {/* Hero Section */}
       <section className="py-20 px-6">
@@ -56,7 +38,7 @@ export default function LandingPage() {
               size="lg" 
               className="border-gray-300 text-gray-700 hover:bg-gray-50 px-8 py-3 text-lg"
             >
-              <Link to="/neighborhood">View Maryland Microgrid</Link>
+              <Link to="/product">View Product Showcase</Link>
             </Button>
           </div>
         </div>

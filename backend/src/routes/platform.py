@@ -1,6 +1,7 @@
 from flask import Blueprint, current_app, jsonify, request
 
 from src.services.platform_runtime import get_runtime
+from src.services.roi import compute_roi
 
 platform_bp = Blueprint("platform", __name__)
 
@@ -99,3 +100,23 @@ def platform_step():
         return jsonify(get_runtime().closed_loop_step(payload, secret=secret)), 200
     except Exception as exc:
         return _error(f"Closed-loop step failed: {exc}", 500)
+
+
+@platform_bp.route("/platform/roi", methods=["GET", "POST"])
+def platform_roi():
+    try:
+        if request.method == "POST":
+            payload = request.get_json(silent=True) or {}
+        else:
+            payload = {
+                "utility": request.args.get("utility", "pepco"),
+                "building_sqft": request.args.get("building_sqft", type=float),
+                "solar_kw": request.args.get("solar_kw", type=float),
+                "battery_kwh": request.args.get("battery_kwh", type=float),
+                "homes": request.args.get("homes", type=int),
+            }
+        return jsonify(compute_roi(payload)), 200
+    except ValueError as exc:
+        return _error(str(exc), 400)
+    except Exception as exc:
+        return _error(f"ROI calculation failed: {exc}", 500)
